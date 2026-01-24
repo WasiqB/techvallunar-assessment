@@ -1,0 +1,12 @@
+{
+	"typescript.tsdk": "playwright/node_modules/typescript/lib",
+	"biome.configurationPath": "playwright/biome.json",
+	"biome.lsp.bin": "playwright/node_modules/@biomejs/biome/bin/biome",
+	"editor.defaultFormatter": "biomejs.biome",
+	"editor.formatOnSave": true,
+	"editor.codeActionsOnSave": {
+		"source.organizeImports.biome": "always",
+		"source.fixAll.biome": "always",
+		"source.biome": "always"
+	}
+}
