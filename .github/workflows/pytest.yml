@@ -34,6 +34,7 @@ jobs:
       - name: Install PyTest
         run: |
           pip install pytest
+          pip install pytest-html
           pytest --version
 
       - name: Install Dependencies

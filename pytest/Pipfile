@@ -8,7 +8,6 @@ requests = "*"
 pytest = "*"
 faker = "*"
 assertpy = "*"
-pytest-html = "*"
 
 [dev-packages]
 
