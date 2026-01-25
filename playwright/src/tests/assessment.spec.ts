@@ -48,35 +48,26 @@ const testData: TestData[] = [
 ];
 
 test.describe("TechVallunar Assessment", async () => {
-  test("Playwright Assessment", async ({ page }) => {
-    const homePage: HomePage = new HomePage(page);
+  testData.forEach(async ({ menuName, subMenu, filters }) => {
+    test(`Playwright Assessment for ${menuName} menu`, async ({ page }) => {
+      const homePage: HomePage = new HomePage(page);
 
-    await test.step("Navigate to the target site", async () => {
-      await page.goto("https://www.douglas.de/de");
+      await page.goto("");
       await expect(page).toHaveTitle("Online-Parfümerie ✔️ Parfum & Kosmetik kaufen | DOUGLAS");
-    });
 
-    await test.step("Handle cookie consent", async () => {
       await homePage.acceptCookiesPrompt();
-    });
+      await homePage.openNavMenu(menuName, subMenu);
 
-    testData.forEach(async ({ menuName, subMenu, filters }) => {
-      await test.step(`Open ${menuName} menu`, async () => {
-        await homePage.openNavMenu(menuName, subMenu);
-      });
+      await Promise.all(filters.map(async ({ filterName, options }) => {
+        await homePage.selectFilterDialog(filterName, options);
+      }));
 
       const totalOptions = filters.reduce(
         (acc, { options }) => acc + options.length,
         0,
       );
 
-      filters.forEach(async ({ filterName, options }) => {
-        await test.step(`Select ${filterName} filter`, async () => {
-          await homePage.selectFilterDialog(filterName, options);
-        });
-      });
-
-      expect(await homePage.getSelectedFilters()).toBe(totalOptions);
+      expect((await homePage.getSelectedFilters()).length).toBe(totalOptions);
       expect(
         await (await homePage.getProductItem()).getProductCount(),
       ).toBeGreaterThanOrEqual(1);

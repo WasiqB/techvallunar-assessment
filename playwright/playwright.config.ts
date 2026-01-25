@@ -26,12 +26,16 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'https://www.douglas.de/de',
+    baseURL: 'https://www.douglas.de/de',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     headless: Boolean(process.env.CI || false),
     screenshot: 'only-on-failure',
+  },
+
+  expect: {
+    timeout: 15_000,
   },
 
   /* Configure projects for major browsers */

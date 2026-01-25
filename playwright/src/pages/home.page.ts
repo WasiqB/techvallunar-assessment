@@ -5,13 +5,15 @@ import { ProductItem } from "./product.items";
 export class HomePage {
   readonly page: Page;
   readonly navMenu: Locator;
+  readonly navFlyout: Locator;
   readonly navSubMenu: Locator;
   readonly acceptCookies: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.navMenu = this.page.locator('css=header nav li a');
-    this.navSubMenu = this.page.locator('css=div[data-tippy-root] nav ul li a');
+    this.navMenu = this.page.locator('css=nav[aria-label="Hauptnavigation"] li a');
+    this.navFlyout = this.page.locator('css=div#Navigation_Flyout');
+    this.navSubMenu = this.navFlyout.locator('css=nav ul li a');
     this.acceptCookies = this.page.locator('css=button[data-testid="uc-accept-all-button"]');
   }
 
@@ -23,18 +25,25 @@ export class HomePage {
   }
 
   async openNavMenu(menuName: string, subMenu: string) {
-    const navMenu = this.navMenu.filter({ hasText: menuName });
-    await navMenu.hover();
-
-    const navSubMenu = this.navSubMenu.filter({ hasText: subMenu });
-    await expect(navSubMenu, {
-      message: "Sub menu is not visible",
+    const menuElement = this.navMenu.filter({ hasText: menuName }).first();
+    await expect(menuElement, {
+      message: `Nav menu ${menuName} is not visible`,
     }).toBeVisible();
-    await navSubMenu.click();
+    await menuElement.hover();
+
+    const subMenuElement = this.navSubMenu.filter({ hasText: subMenu }).first();
+    await expect(subMenuElement, {
+      message: `Sub menu ${subMenu} is not visible`,
+    }).toBeVisible();
+    await subMenuElement.click();
   }
 
   async selectFilterDialog(filterName: string, options: string[]) {
-    const filterButton = this.page.locator('css=div.quick-filter-menu ul li button').filter({ hasText: filterName });
+    const filterButton = this.page.locator('css=div.quick-filter-menu ul li button').filter({ hasText: filterName }).first();
+    await filterButton.waitFor({ state: 'visible' });
+    await expect(filterButton, {
+      message: `Filter button ${filterName} is not visible`,
+    }).toBeVisible();
     await filterButton.click();
 
     const filterDialog = new FilterDialog(this.page);
