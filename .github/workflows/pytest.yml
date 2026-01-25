@@ -31,6 +31,11 @@ jobs:
           sudo apt install pipenv
           pipenv --version
 
+      - name: Install PyTest
+        run: |
+          pip install pytest
+          pytest --version
+
       - name: Install Dependencies
         run: pipenv install
 
