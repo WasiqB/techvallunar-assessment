@@ -28,15 +28,9 @@ jobs:
 
       - name: Install PipEnv
         run: |
-          echo $PWD
           sudo apt install pipenv
           pipenv --version
-
-      - name: Install PyTest
-        run: |
-          pip install pytest
-          pip install pytest-html
-          pytest --version
+          pipenv shell
 
       - name: Install Dependencies
         run: pipenv install
