@@ -6,3 +6,9 @@ playwright-report/
 blob-report/
 playwright/.cache/
 playwright/.auth/
+
+# PyTest
+pytest/test-reports/
+pytest/.pytest_cache/
+
+.DS_Store
