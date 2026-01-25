@@ -24,18 +24,7 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.x"
-
-      - name: Install PipEnv
-        run: |
-          echo $PWD
-          sudo apt install pipenv
-          pipenv --version
-
-      - name: Install PyTest
-        run: |
-          pip install pytest
-          pip install pytest-html
-          pytest --version
+          cache: "pipenv"
 
       - name: Install Dependencies
         run: pipenv install
