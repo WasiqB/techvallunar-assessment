@@ -22,9 +22,7 @@ def test_create_booking(booking_session):
     response, payload = booking_session
     assert_that(response).contains_key("bookingid")
     booking_id = response["bookingid"]
-    
-    get_response = get_booking_by_id(booking_id, 200).json()
-    _validate_booking_data(get_response, payload)
+    _validate_booking_data(response["booking"], payload)
 
 def test_get_booking(booking_session):
     response, payload = booking_session
