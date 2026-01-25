@@ -26,10 +26,22 @@ jobs:
           python-version: "3.x"
           cache: "pipenv"
 
+      - name: Install PipEnv
+        run: |
+          echo $PWD
+          sudo apt install pipenv
+          pipenv --version
+
+      - name: Install PyTest
+        run: |
+          pip install pytest
+          pip install pytest-html
+          pytest --version
+
       - name: Install Dependencies
         run: pipenv install
 
       - name: Run tests
         working-directory: pytest
         run: |
-          pytest src/tests/booking_test.py --html=test-reports/report.html --junitxml=test-reports/test_results.xml
+          pipenv run pytest src/tests/booking_test.py --html=test-reports/report.html --junitxml=test-reports/test_results.xml
